@@ -50,9 +50,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "0.13.6"
+    default: "0.13.10"
     description: >
-      Version of uv to install, such as 0.13.6. A leading "v" is ignored,
+      Version of uv to install, such as 0.13.10. A leading "v" is ignored,
       and environment variables are expanded. The uv release also fixes the
       patch release of the Python the tool install commands download, and
       the hash it is checked against.

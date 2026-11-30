@@ -97,7 +97,7 @@ flowchart LR
 version: 2.1
 
 orbs:
-  python-security: juburr/python-security-orb@0.2.0
+  python-security: juburr/python-security-orb@0.2.1
 
 jobs:
   security:
@@ -131,12 +131,12 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v7
-      - uses: juburr/python-security-orb/actions/install@v0.2.0
+      - uses: juburr/python-security-orb/actions/install@v0.2.1
         with:
           tools: pip-audit,bandit
-      - uses: juburr/python-security-orb/actions/lock_verify@v0.2.0
-      - uses: juburr/python-security-orb/actions/audit@v0.2.0
-      - uses: juburr/python-security-orb/actions/bandit@v0.2.0
+      - uses: juburr/python-security-orb/actions/lock_verify@v0.2.1
+      - uses: juburr/python-security-orb/actions/audit@v0.2.1
+      - uses: juburr/python-security-orb/actions/bandit@v0.2.1
         with:
           targets: src
       - uses: github/codeql-action/upload-sarif@v4
@@ -276,7 +276,7 @@ Every parameter that names a value expands environment variables, except `output
 | `index_url` | `https://pypi.org/simple` | The package index to install the tools from |
 | `python_install_mirror` | | A mirror of uv's Python downloads, `https://` or `file://` |
 | `download_base_url` | | A mirror of GitHub Releases to download uv from. A mirror that needs a login gets the `.netrc` entry for its host; see [Mirrors That Need a Login](#-mirrors-that-need-a-login). |
-| `uv_version` | `0.13.6` | The uv release |
+| `uv_version` | `0.13.10` | The uv release |
 | `caching` | `true` | Cache uv and the Python archive between jobs |
 | `install_path` | `~/.python-security-orb/bin` | Where uv and the scripts that run the tools go, added to the `PATH` |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false` (see [Checksum Verification](#-checksum-verification)) |
@@ -287,7 +287,7 @@ Every tool install exports `PYTHON_SECURITY_ORB_PYTHON`, the Python the tools ru
 
 | Parameter | Default | Description |
 |---|---|---|
-| `version` | `0.13.6` | The uv release, from 0.13.0 |
+| `version` | `0.13.10` | The uv release, from 0.13.0 |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false` |
 | `install_path` | `~/.python-security-orb/bin` | Directory for `uv`, added to the `PATH` |
 | `download_base_url` | | An https mirror of GitHub Releases, in place of `https://github.com` and `https://releases.astral.sh`. A mirror that needs a login gets the `.netrc` entry for its host; see [Mirrors That Need a Login](#-mirrors-that-need-a-login). |
@@ -375,16 +375,16 @@ Every command has a composite action of the same name, with the same inputs and 
 
 | Action | Command |
 |---|---|
-| `juburr/python-security-orb/actions/install@v0.2.0` | `install` |
-| `juburr/python-security-orb/actions/install_uv@v0.2.0` | `install_uv` |
-| `juburr/python-security-orb/actions/install_python@v0.2.0` | `install_python` |
-| `juburr/python-security-orb/actions/install_pip_audit@v0.2.0` | `install_pip_audit` |
-| `juburr/python-security-orb/actions/install_bandit@v0.2.0` | `install_bandit` |
-| `juburr/python-security-orb/actions/install_pip_licenses@v0.2.0` | `install_pip_licenses` |
-| `juburr/python-security-orb/actions/audit@v0.2.0` | `audit` |
-| `juburr/python-security-orb/actions/bandit@v0.2.0` | `bandit` |
-| `juburr/python-security-orb/actions/licenses@v0.2.0` | `licenses` |
-| `juburr/python-security-orb/actions/lock_verify@v0.2.0` | `lock_verify` |
+| `juburr/python-security-orb/actions/install@v0.2.1` | `install` |
+| `juburr/python-security-orb/actions/install_uv@v0.2.1` | `install_uv` |
+| `juburr/python-security-orb/actions/install_python@v0.2.1` | `install_python` |
+| `juburr/python-security-orb/actions/install_pip_audit@v0.2.1` | `install_pip_audit` |
+| `juburr/python-security-orb/actions/install_bandit@v0.2.1` | `install_bandit` |
+| `juburr/python-security-orb/actions/install_pip_licenses@v0.2.1` | `install_pip_licenses` |
+| `juburr/python-security-orb/actions/audit@v0.2.1` | `audit` |
+| `juburr/python-security-orb/actions/bandit@v0.2.1` | `bandit` |
+| `juburr/python-security-orb/actions/licenses@v0.2.1` | `licenses` |
+| `juburr/python-security-orb/actions/lock_verify@v0.2.1` | `lock_verify` |
 
 What one action exports, later steps see, as with CircleCI's `BASH_ENV`. A few differences:
 
@@ -436,7 +436,7 @@ An entry the install can't use as curl would, one without a login or password or
 
 ## 🔐 Checksum Verification
 
-**uv.** `src/install/uv/install.sh` holds the SHA-512 of the `uv` binary in the static musl release archives of every uv release from **0.13.0 to 0.13.6**. `src/install/uv/install_hash.sh -v <version>` prints new entries after checking each archive against the release's `.sha256`, and against its GitHub build provenance attestation when `gh` is installed.
+**uv.** `src/install/uv/install.sh` holds the SHA-512 of the `uv` binary in the static musl release archives of every uv release from **0.13.0 to 0.13.10**. `src/install/uv/install_hash.sh -v <version>` prints new entries after checking each archive against the release's `.sha256`, and against its GitHub build provenance attestation when `gh` is installed.
 
 **The tools.** `src/install/<tool>/locks.txt` holds a lock for each release this orb installs: **pip-audit 2.10.0 and 2.10.1, Bandit 1.9.3 and 1.9.4, pip-licenses 5.5.4 and 5.5.5**, with every dependency pinned and every wheel by SHA-256, for CPython 3.10 to 3.14 on x86_64 and aarch64, glibc and musl. `src/install/lock.sh -t <tool> -v <version>` writes a new one: it resolves with uv from wheels uploaded at least 7 days earlier, so a compromised release has time to come to light, and checks the tool's own wheel against its PyPI attestation when `pypi-attestations` is installed.
 

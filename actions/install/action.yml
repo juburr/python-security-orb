@@ -60,7 +60,7 @@ inputs:
   uv_version:
     description: >
       The uv release.
-    default: "0.13.6"
+    default: "0.13.10"
   caching:
     description: >
       Cache uv's verified release and the Python archive uv downloads between jobs.
