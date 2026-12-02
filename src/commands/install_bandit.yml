@@ -65,7 +65,7 @@ parameters:
       command does.
   uv_version:
     type: string
-    default: "0.13.6"
+    default: "0.13.10"
     description: The version of uv to install first (see install_uv). Environment variables are expanded.
   download_base_url:
     type: string

@@ -63,7 +63,7 @@ parameters:
       expanded.
   uv_version:
     type: string
-    default: "0.13.6"
+    default: "0.13.10"
     description: The uv release. Environment variables are expanded.
   caching:
     type: boolean

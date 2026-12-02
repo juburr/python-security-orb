@@ -58,7 +58,7 @@ inputs:
   uv_version:
     description: >
       The version of uv to install first (see install_uv).
-    default: "0.13.6"
+    default: "0.13.10"
   download_base_url:
     description: >
       Base URL of an internal mirror of GitHub releases to download uv from (see

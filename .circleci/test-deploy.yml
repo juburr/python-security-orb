@@ -60,10 +60,10 @@ jobs:
           command: |
             set -x
             # The first word of the first line that is a version: uv adds its
-            # target ("uv 0.13.6 (x86_64-unknown-linux-musl)"), and Bandit, run
+            # target ("uv 0.13.10 (x86_64-unknown-linux-musl)"), and Bandit, run
             # as python -m bandit, names itself "-m" ("-m 1.9.4").
             version() { "$1" --version | awk 'NR == 1 { for (i = 1; i <= NF; i++) if ($i ~ /^[0-9]+\.[0-9]/) { print $i; exit } }'; }
-            [[ "$(version uv)" == 0.13.6 ]]
+            [[ "$(version uv)" == 0.13.10 ]]
             "${PYTHON_SECURITY_ORB_PYTHON}" --version | grep -q "^Python ${PYTHON}\."
             [[ "$(version pip-audit)" == 2.10.1 ]]
             [[ "$(version bandit)" == 1.9.4 ]]
